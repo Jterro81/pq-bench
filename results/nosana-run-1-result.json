@@ -1,0 +1,332 @@
+{
+  "savedAt": "2026-12-03T18:21:55.437Z",
+  "savedAtCt": "2026-12-03 12:21:55 CST",
+  "ipfsHash": "QmX6Wph5pPQb33QwoSik22ZBbrKDLinLP8Vh8o1iGVbDqB",
+  "listedJobs": [
+    {
+      "listed": true,
+      "job": "DPbpqtfj9JVEr2CQF9UNcBSaJqaC423CSKGom1SVbJa3",
+      "run": "J74ZME4M4uZuRA3dsw3JSpwmJAfTHLvCV72svrBdDB6",
+      "tx": "5M8W4yWaAsbKiatmhmHBhMaa4cHuVY6SJb8Rd3WR4v4HxBXRpqYNbqAHhinwoGhWJguPEjrUfj6AjSdKKSxWVd1i",
+      "market": "7AtiXMSH6R1jjBxrcYjehCkkSF7zvYWte63gwEDBcGHq",
+      "slug": "nvidia-3060",
+      "credits": {
+        "costUSD": 0.044,
+        "creditsUsed": 44,
+        "reservationId": "7d183ba8-4f0c-478f-b6f4-c9cc06e389db",
+        "project": "9ZVChzcNzH3kV18W68L7wUtFMjzfgCY2BSEs3EUGjGkb"
+      },
+      "costUsdParsed": 0.044,
+      "costMethod": "costUSD_dollars",
+      "listedAt": "2026-12-03T18:21:08.534Z",
+      "listedAtCt": "2026-12-03 12:21:08 CST",
+      "explorer": "https://explore.nosana.com/jobs/DPbpqtfj9JVEr2CQF9UNcBSaJqaC423CSKGom1SVbJa3"
+    }
+  ],
+  "finalJob": {
+    "address": "DPbpqtfj9JVEr2CQF9UNcBSaJqaC423CSKGom1SVbJa3",
+    "state": 2,
+    "stateName": "COMPLETED",
+    "jobStatus": "success",
+    "market": "7AtiXMSH6R1jjBxrcYjehCkkSF7zvYWte63gwEDBcGHq",
+    "node": "F5Hi9TEU3HGqu7gGMWfsFge5aq4ujFBYLyPKZNGKJdHN",
+    "ipfsJob": "QmX6Wph5pPQb33QwoSik22ZBbrKDLinLP8Vh8o1iGVbDqB",
+    "ipfsResult": "QmTb1fdztaW5efouJUn5YDBQaXv6rLJG4MxwNuzyow26gi",
+    "timeStart": 1796322067,
+    "timeEnd": 1796322102,
+    "timeout": 3600,
+    "price": 40,
+    "usdRewardPerHour": 0.042945694,
+    "listedAt": 1796322068,
+    "payer": "credFgXCGH3JFUT6WEKF6tJitxrXhSCM2VEqF7GE6pt",
+    "project": "9ZVChzcNzH3kV18W68L7wUtFMjzfgCY2BSEs3EUGjGkb"
+  },
+  "outcome": "terminal",
+  "retrieveError": null,
+  "ipfsResultRaw": {
+    "status": "success",
+    "startTime": 1796322077114,
+    "endTime": 1796322095033,
+    "secrets": {},
+    "opStates": [
+      {
+        "operationId": "pq-bench",
+        "group": "pq-bench",
+        "providerId": "06d90d4ad8246d2e6566090d56eb00cc83b2f238ffe0bde3415a72982c14b5be",
+        "status": "success",
+        "startTime": 1796322077142,
+        "endTime": 1796322092857,
+        "exitCode": 0,
+        "logs": [
+          {
+            "log": "GPU 0: NVIDIA GeForce RTX 3060 Ti (UUID: GPU-fd8475b9-d016-0e93-1f56-6092ddea8cee)\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:25Z"
+          },
+          {
+            "log": "liboqs-python faulthandler is disabled\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:25Z"
+          },
+          {
+            "log": "ML-KEM ML-KEM-512\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:25Z"
+          },
+          {
+            "log": "ML-KEM ML-KEM-768\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:25Z"
+          },
+          {
+            "log": "ML-KEM ML-KEM-1024\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:25Z"
+          },
+          {
+            "log": "ML-DSA ML-DSA-44\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:25Z"
+          },
+          {
+            "log": "ML-DSA ML-DSA-65\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:26Z"
+          },
+          {
+            "log": "ML-DSA ML-DSA-87\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:26Z"
+          },
+          {
+            "log": "classical\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:27Z"
+          },
+          {
+            "log": "SHA256 de9ceafb5c8ad0fb318840411153772bf93244838a5542aeb8e0ae1c23ae6314\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "wrote /app/results/results.json report.md report.html\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "----\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "de9ceafb5c8ad0fb318840411153772bf93244838a5542aeb8e0ae1c23ae6314  results.json\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "----\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "# PQ-Bench report\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "- Run started (UTC): `2026-12-03T18:21:25+00:00`\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "- Machine: Intel(R) Core(TM) i5-6500 CPU @ 3.20GHz (4 logical CPUs), Linux-6.8.0-147-generic-x86_64-with-glibc2.36\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "- GPUs visible: NVIDIA GeForce RTX 3060 Ti, 8192 MiB, 580.178.04\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "- liboqs 0.16.0, liboqs-python 0.16.0.2, Python 3.12.16\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "- Iterations per operation: 2000 (warmup 100)\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "- **SHA-256 of results payload:** `de9ceafb5c8ad0fb318840411153772bf93244838a5542aeb8e0ae1c23ae6314`\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "All numbers are single-thread median microseconds per operation (lower is better). These are CPU results from liboqs; GPU-accelerated PQC (NVIDIA cuPQC) is a separate, not-yet-run track.\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "## Key encapsulation (ML-KEM)\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "| Algorithm | keygen µs | encaps µs | decaps µs | pubkey B | ciphertext B |\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "|---|---:|---:|---:|---:|---:|\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "| ML-KEM-512 | 13.1 | 15.6 | 15.6 | 800 | 768 |\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "| ML-KEM-768 | 18.8 | 20.9 | 22.2 | 1184 | 1088 |\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "| ML-KEM-1024 | 24.4 | 27.6 | 29.7 | 1568 | 1568 |\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "| X25519 (classical) | 39.1 | 49.0 (DH) | 49.0 (DH) | 32 | n/a |\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "## Signatures (ML-DSA)\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "| Algorithm | keygen µs | sign µs | verify µs | pubkey B | signature B |\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "|---|---:|---:|---:|---:|---:|\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "| ML-DSA-44 | 34.3 | 95.0 | 34.5 | 1312 | 2420 |\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "| ML-DSA-65 | 67.0 | 139.9 | 58.0 | 1952 | 3309 |\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "| ML-DSA-87 | 108.7 | 178.2 | 85.4 | 2592 | 4627 |\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "| Ed25519 (classical) | 39.7 | 38.5 | 147.2 | 32 | 64 |\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "| ECDSA-secp256k1 (classical) | 547.9 | 560.5 | 502.9 | 33 | 71 |\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "## How to verify\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "Recompute the hash: `python3 pqbench.py --verify results.json` (canonicalises the `payload` object and compares to the stored SHA-256).\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          },
+          {
+            "log": "Note: timings differ between machines, so the hash proves *this* file is unchanged, not that another run will match.\n",
+            "type": "stdout",
+            "timestamp": "2026-12-03T18:21:32Z"
+          }
+        ],
+        "errors": [],
+        "diagnostics": {
+          "reason": {
+            "hostShutDown": false,
+            "jobStopped": false,
+            "jobExpired": false
+          },
+          "state": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-03T18:21:25.067000419Z",
+            "FinishedAt": "2026-12-03T18:21:32.055311622Z",
+            "Health": {
+              "Status": "",
+              "FailingStreak": 0,
+              "Log": null
+            },
+            "RestartCount": 0
+          }
+        }
+      }
+    ]
+  }
+}

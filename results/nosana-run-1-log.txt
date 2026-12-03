@@ -1,0 +1,70 @@
+# PQ-Bench Nosana run log
+Saved at: 2026-12-03 12:21:55 CST (2026-12-03T18:21:55.437Z)
+Job: DPbpqtfj9JVEr2CQF9UNcBSaJqaC423CSKGom1SVbJa3
+Explorer: https://explore.nosana.com/jobs/DPbpqtfj9JVEr2CQF9UNcBSaJqaC423CSKGom1SVbJa3
+Market: nvidia-3060 7AtiXMSH6R1jjBxrcYjehCkkSF7zvYWte63gwEDBcGHq
+List tx: 5M8W4yWaAsbKiatmhmHBhMaa4cHuVY6SJb8Rd3WR4v4HxBXRpqYNbqAHhinwoGhWJguPEjrUfj6AjSdKKSxWVd1i
+Run: J74ZME4M4uZuRA3dsw3JSpwmJAfTHLvCV72svrBdDB6
+IPFS job definition: QmX6Wph5pPQb33QwoSik22ZBbrKDLinLP8Vh8o1iGVbDqB
+IPFS result: QmTb1fdztaW5efouJUn5YDBQaXv6rLJG4MxwNuzyow26gi
+State: COMPLETED jobStatus=success
+Node: F5Hi9TEU3HGqu7gGMWfsFge5aq4ujFBYLyPKZNGKJdHN
+timeStart: 2026-12-03T18:21:07.000Z  timeEnd: 2026-12-03T18:21:42.000Z
+price: 40  usdRewardPerHour: 0.042945694
+List credits payload: {
+  "costUSD": 0.044,
+  "creditsUsed": 44,
+  "reservationId": "7d183ba8-4f0c-478f-b6f4-c9cc06e389db",
+  "project": "9ZVChzcNzH3kV18W68L7wUtFMjzfgCY2BSEs3EUGjGkb"
+}
+Outcome: terminal
+
+---- job stdout / result logs ----
+GPU 0: NVIDIA GeForce RTX 3060 Ti (UUID: GPU-fd8475b9-d016-0e93-1f56-6092ddea8cee)
+liboqs-python faulthandler is disabled
+ML-KEM ML-KEM-512
+ML-KEM ML-KEM-768
+ML-KEM ML-KEM-1024
+ML-DSA ML-DSA-44
+ML-DSA ML-DSA-65
+ML-DSA ML-DSA-87
+classical
+SHA256 de9ceafb5c8ad0fb318840411153772bf93244838a5542aeb8e0ae1c23ae6314
+wrote /app/results/results.json report.md report.html
+----
+de9ceafb5c8ad0fb318840411153772bf93244838a5542aeb8e0ae1c23ae6314  results.json
+----
+# PQ-Bench report
+
+- Run started (UTC): `2026-12-03T18:21:25+00:00`
+- Machine: Intel(R) Core(TM) i5-6500 CPU @ 3.20GHz (4 logical CPUs), Linux-6.8.0-147-generic-x86_64-with-glibc2.36
+- GPUs visible: NVIDIA GeForce RTX 3060 Ti, 8192 MiB, 580.178.04
+- liboqs 0.16.0, liboqs-python 0.16.0.2, Python 3.12.16
+- Iterations per operation: 2000 (warmup 100)
+- **SHA-256 of results payload:** `de9ceafb5c8ad0fb318840411153772bf93244838a5542aeb8e0ae1c23ae6314`
+
+All numbers are single-thread median microseconds per operation (lower is better). These are CPU results from liboqs; GPU-accelerated PQC (NVIDIA cuPQC) is a separate, not-yet-run track.
+
+## Key encapsulation (ML-KEM)
+
+| Algorithm | keygen µs | encaps µs | decaps µs | pubkey B | ciphertext B |
+|---|---:|---:|---:|---:|---:|
+| ML-KEM-512 | 13.1 | 15.6 | 15.6 | 800 | 768 |
+| ML-KEM-768 | 18.8 | 20.9 | 22.2 | 1184 | 1088 |
+| ML-KEM-1024 | 24.4 | 27.6 | 29.7 | 1568 | 1568 |
+| X25519 (classical) | 39.1 | 49.0 (DH) | 49.0 (DH) | 32 | n/a |
+
+## Signatures (ML-DSA)
+
+| Algorithm | keygen µs | sign µs | verify µs | pubkey B | signature B |
+|---|---:|---:|---:|---:|---:|
+| ML-DSA-44 | 34.3 | 95.0 | 34.5 | 1312 | 2420 |
+| ML-DSA-65 | 67.0 | 139.9 | 58.0 | 1952 | 3309 |
+| ML-DSA-87 | 108.7 | 178.2 | 85.4 | 2592 | 4627 |
+| Ed25519 (classical) | 39.7 | 38.5 | 147.2 | 32 | 64 |
+| ECDSA-secp256k1 (classical) | 547.9 | 560.5 | 502.9 | 33 | 71 |
+
+## How to verify
+
+Recompute the hash: `python3 pqbench.py --verify results.json` (canonicalises the `payload` object and compares to the stored SHA-256).
+Note: timings differ between machines, so the hash proves *this* file is unchanged, not that another run will match.

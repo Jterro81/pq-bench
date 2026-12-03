@@ -1,0 +1,397 @@
+# PQ-Bench Nosana run log
+Saved at: 2026-12-03 13:13:05 CST (2026-12-03T19:13:05.970Z)
+Job: A46pFhCfJFMgTpnmD9X4gtK5Ly4E5Md212jMazo62ZCy
+Explorer: https://explore.nosana.com/jobs/A46pFhCfJFMgTpnmD9X4gtK5Ly4E5Md212jMazo62ZCy
+Market: nvidia-3060 7AtiXMSH6R1jjBxrcYjehCkkSF7zvYWte63gwEDBcGHq
+List tx: 63QG3YepAVTeYuxzBtPWX3dJmjjBgSvWxwS4BukmeLAcVqD8zD2fccqeHoevPnMAHW6t18criWCNwDMhdE3ZhbC2
+Run: 5TXcK5eGpDVikA85sZDe37GRpSZD1X2UtZPqTUZrjx8V
+IPFS job definition: QmeCDvfZHfVWmcBCnWK9QDSaCH4gFMUnBriqTeQLbVjXjG
+IPFS result: QmUyC3zVXZGzTNK4XuwUqvgHpQFdLA6YoCFQrQoQWpa3gc
+State: COMPLETED jobStatus=success
+Node: AJXjPWnmu5k6eMNC6WTdJWDKnkXjSv3uucHnRTZZbeXK
+timeStart: 2026-12-03T19:12:33.000Z  timeEnd: 2026-12-03T19:12:49.000Z
+price: 42  usdRewardPerHour: 0.04367276
+List credits payload: {
+  "costUSD": 0.044,
+  "creditsUsed": 44,
+  "reservationId": "0ae9e975-be3f-4557-aec2-35e8cdf43b34",
+  "project": "9ZVChzcNzH3kV18W68L7wUtFMjzfgCY2BSEs3EUGjGkb"
+}
+Outcome: terminal
+
+---- job stdout / result logs ----
+
+
+==========
+
+== CUDA ==
+
+===
+==
+==
+==
+=
+
+
+
+CUDA Version 12.8.1
+
+
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+
+By pulling and using the container, you accept the terms and conditions of this license:
+
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+
+
+Thu Dec  3 19:12:39 2026       
+
++-----------------------------------------------------------------------------------------+
+
+| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
+
++-----------------------------------------+------------------------+----------------------+
+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+
+|                                         |                        |               MIG M. |
+
+|=========================================+========================+======================|
+
+|   0  NVIDIA GeForce RTX 3060 Ti     Off |   00000000:01:00.0 Off |                  N/A |
+
+|  0%   36C    P8             16W /  200W |       9MiB /   8192MiB |      0%      Default |
+
+|                                         |                        |                  N/A |
+
++-----------------------------------------+------------------------+----------------------+
+
+
+
++-----------------------------------------------------------------------------------------+
+
+| Processes:                                                                              |
+
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+
+|        ID   ID                                                               Usage      |
+
+|=========================================================================================|
+
+|  No running processes found                                                             |
+
++-----------------------------------------------------------------------------------------+
+
+GPU 0: NVIDIA GeForce RTX 3060 Ti (UUID: GPU-56b70b8f-6ea8-0a61-2dd7-5b585d0ccc5f)
+
+name, memory.total [MiB], driver_version, compute_cap
+
+NVIDIA GeForce RTX 3060 Ti, 8192 MiB, 595.112.07, 8.6
+
+liboqs-python faulthandler is disabled
+
+ML-KEM ML-KEM-512
+
+ML-KEM ML-KEM-768
+
+ML-KEM ML-KEM-1024
+
+ML-DSA ML-DSA-44
+
+ML-DSA ML-DSA-65
+
+ML-DSA ML-DSA-87
+
+classical
+
+GPU track: /app/pqbench-gpu --out /app/results/gpu.json
+
+GPU: NVIDIA GeForce RTX 3060 Ti SM 8.6 mem 8086 MiB
+
+ML-KEM-768 batch=1
+
+ML-KEM-768 batch=32
+
+ML-KEM-768 batch=128
+
+ML-KEM-768 batch=512
+
+ML-KEM-768 batch=2048
+
+ML-DSA-65 batch=1
+
+ML-DSA-65 batch=32
+
+ML-DSA-65 batch=128
+
+ML-DSA-65 batch=512
+
+ML-DSA-65 batch=2048
+
+wrote /app/results/gpu.json
+
+{
+
+  "tool": "pq-bench-gpu",
+
+  "schema": 1,
+
+  "sdk": "cuPQC 0.6.0",
+
+  "library": "cuPQC-PK",
+
+  "timing_note": "Throughput is kernel-only (buffers already on the device; no host memcpy in the timed region).",
+
+  "config": {
+
+    "warmup_launches": 5,
+
+    "timed_launches": 30,
+
+    "batch_sizes": [1, 32, 128, 512, 2048],
+
+    "message_bytes": 61,
+
+    "compile_arch": "sm_86"
+
+  },
+
+  "environment": {
+
+    "device_name": "NVIDIA GeForce RTX 3060 Ti",
+
+    "compute_capability": "8.6",
+
+    "memory_bytes": 8479506432,
+
+    "cuda_driver_version": 13020,
+
+    "cuda_runtime_version": 12080,
+
+    "nvidia_smi": "name, memory.total [MiB], driver_version, compute_cap\nNVIDIA GeForce RTX 3060 Ti, 8192 MiB, 595.112.07, 8.6"
+
+  },
+
+  "results": {
+
+    "ML-KEM-768": {
+
+      "sizes_bytes": {"public_key": 1184, "secret_key": 2400, "ciphertext": 1088, "shared_secret": 32},
+
+      "correctness": {"ok": true, "batch": 32, "matched": 32, "note": "encaps and decaps shared secrets matched"},
+
+      "keygen": {"1":{"ok":true,"batch":1,"timed_launches":30,"median_ms":0.078064,"mean_ms":0.0782848,"min_ms":0.077824,"ops_per_sec":12810},"32":{"ok":true,"batch":32,"timed_launches":30,"median_ms":0.087024,"mean_ms":0.0867573,"min_ms":0.086016,"ops_per_sec":367715},"128":{"ok":true,"batch":128,"timed_launches":30,"median_ms":0.100304,"mean_ms":0.100086,"min_ms":0.099232,"ops_per_sec":1.27612e+06},"512":{"ok":true,"batch":512,"timed_launches":30,"median_ms":0.286704,"mean_ms":0.286413,"min_ms":0.284416,"ops_per_sec":1.78581e+06},"2048":{"ok":true,"batch":2048,"timed_launches":30,"median_ms":0.946304,"mean_ms":0.946533,"min_ms":0.940032,"ops_per_sec":2.16421e+06}},
+
+      "encaps": {"1":{"ok":true,"batch":1,"timed_launches":30,"median_ms":0.082704,"mean_ms":0.0826411,"min_ms":0.08192,"ops_per_sec":12091.3},"32":{"ok":true,"batch":32,"timed_launches":30,"median_ms":0.091104,"mean_ms":0.0909781,"min_ms":0.090112,"ops_per_sec":351247},"128":{"ok":true,"batch":128,"timed_launches":30,"median_ms":0.1024,"mean_ms":0.102505,"min_ms":0.101376,"ops_per_sec":1.25e+06},"512":{"ok":true,"batch":512,"timed_launches":30,"median_ms":0.31744,"mean_ms":0.31745,"min_ms":0.313344,"ops_per_sec":1.6129e+06},"2048":{"ok":true,"batch":2048,"timed_launches":30,"median_ms":1.08803,"mean_ms":1.08862,"min_ms":1.08134,"ops_per_sec":1.8823e+06}},
+
+      "decaps": {"1":{"ok":true,"batch":1,"timed_launches":30,"median_ms":0.085904,"mean_ms":0.0856213,"min_ms":0.084992,"ops_per_sec":11640.9},"32":{"ok":true,"batch":32,"timed_launches":30,"median_ms":0.094064,"mean_ms":0.0938603,"min_ms":0.093184,"ops_per_sec":340194},"128":{"ok":true,"batch":128,"timed_launches":30,"median_ms":0.108544,"mean_ms":0.108553,"min_ms":0.10752,"ops_per_sec":1.17925e+06},"512":{"ok":true,"batch":512,"timed_launches":30,"median_ms":0.331376,"mean_ms":0.330489,"min_ms":0.324704,"ops_per_sec":1.54507e+06},"2048":{"ok":true,"batch":2048,"timed_launches":30,"median_ms":1.15518,"mean_ms":1.15514,"min_ms":1.14995,"ops_per_sec":1.77288e+06}}
+
+    },
+
+    "ML-DSA-65": {
+
+      "sizes_bytes": {"public_key": 1952, "secret_key": 4032, "signature": 3309, "signature_padded": 3312},
+
+      "correctness": {"ok": true, "batch": 32, "matched": 32, "note": "all signatures verified"},
+
+      "keygen": {"1":{"ok":true,"batch":1,"timed_launches":30,"median_ms":0.124928,"mean_ms":0.12503,"min_ms":0.124544,"ops_per_sec":8004.61},"32":{"ok":true,"batch":32,"timed_launches":30,"median_ms":0.132224,"mean_ms":0.132462,"min_ms":0.13184,"ops_per_sec":242014},"128":{"ok":true,"batch":128,"timed_launches":30,"median_ms":0.190464,"mean_ms":0.190772,"min_ms":0.189248,"ops_per_sec":672043},"512":{"ok":true,"batch":512,"timed_launches":30,"median_ms":0.598528,"mean_ms":0.598919,"min_ms":0.583552,"ops_per_sec":855432},"2048":{"ok":true,"batch":2048,"timed_launches":30,"median_ms":1.87853,"mean_ms":1.87773,"min_ms":1.8615,"ops_per_sec":1.09022e+06}},
+
+      "sign": {"1":{"ok":true,"batch":1,"timed_launches":30,"median_ms":0.176128,"mean_ms":0.176151,"min_ms":0.175104,"ops_per_sec":5677.69},"32":{"ok":true,"batch":32,"timed_launches":30,"median_ms":2.13096,"mean_ms":2.13153
+,"min_ms":2.12992,"ops_per_sec":15016.7},"128":{"ok":true,"batch":128,"timed_launches":30,"median_ms":2.87328,"mean_ms":2.87281,"min_ms":2.85802,"ops_per_sec":44548.4},"512":{"ok":true,"batch":512,"timed_launches":30,"median_ms":5.55578,"mean_ms":5.57804,"min_ms":5.53267,"ops_per_sec":92156.3},"2048":{"ok":true,"batch":2048,"timed_launches":30,"median_ms":18.1923,"mean_ms":18.1883,"min_ms":18.1279,"ops_per_sec":112575}},
+
+      "verify": {"1":{"ok":true,"batch":1,"timed_launches":30,"median_ms":0.132096,"mean_ms":0.13241,"min_ms":0.131808,"ops_per_sec":7570.25},"32":{"ok":true,"batch":32,"timed_launches":30,"median_ms":0.139264,"mean_ms":0.139451,"min_ms":0.13888,"ops_per_sec":229779},"128":{"ok":true,"batch":128,"timed_launches":30,"median_ms":0.217264,"mean_ms":0.217657,"min_ms":0.216064,"ops_per_sec":589145},"512":{"ok":true,"batch":512,"timed_launches":30,"median_ms":0.67208,"mean_ms":0.671713,"min_ms":0.662528,"ops_per_sec":761814},"2048":{"ok":true,"batch":2048,"timed_launches":30,"median_ms":2.37565,"mean_ms":2.37533,"min_ms":2.36237,"ops_per_sec":862081}}
+
+    }
+
+  }
+
+}
+
+SHA256 37c6a2b14922fc3c1837d19a64070d41414a7a81ee716a49fb22cbe4944a5d6d
+
+wrote /app/results/results.json report.md report.html
+
+exit=0
+
+----
+
+37c6a2b14922fc3c1837d19a64070d41414a7a81ee716a49fb22cbe4944a5d6d  results.json
+
+----
+
+# PQ-Bench report
+
+
+
+- Run started (UTC): `2026-12-03T19:12:39+00:00`
+
+- Machine: Intel(R) Core(TM) i5-8600K CPU @ 3.60GHz (6 logical CPUs), Linux-7.0.0-44-generic-x86_64-with-glibc2.35
+
+- GPUs visible: NVIDIA GeForce RTX 3060 Ti, 8192 MiB, 595.112.07
+
+- liboqs 0.16.0, liboqs-python 0.16.0.2, Python 3.10.12
+
+- Iterations per operation: 2000 (warmup 100)
+
+- **SHA-256 of results payload:** `37c6a2b14922fc3c1837d19a64070d41414a7a81ee716a49fb22cbe4944a5d6d`
+
+
+
+CPU numbers are single-thread median microseconds per operation from liboqs (lower is better). liboqs does not use the GPU. When a GPU track ran, its numbers are batched NVIDIA cuPQC-PK throughput (operations per second, higher is better), timed with buffers already on the device.
+
+
+
+## Key encapsulation (ML-KEM)
+
+
+
+| Algorithm | keygen µs | encaps µs | decaps µs | pubkey B | ciphertext B |
+
+|---|---:|---:|---:|---:|---:|
+
+| ML-KEM-512 | 9.5 | 11.2 | 11.8 | 800 | 768 |
+
+| ML-KEM-768 | 13.9 | 15.8 | 17.2 | 1184 | 1088 |
+
+| ML-KEM-1024 | 18.6 | 20.8 | 22.8 | 1568 | 1568 |
+
+| X25519 (classical) | 30.6 | 28.2 (DH) | 28.2 (DH) | 32 | n/a |
+
+
+
+## Signatures (ML-DSA)
+
+
+
+| Algorithm | keygen µs | sign µs | verify µs | pubkey B | signature B |
+
+|---|---:|---:|---:|---:|---:|
+
+| ML-DSA-44 | 26.1 | 57.3 | 26.6 | 1312 | 2420 |
+
+| ML-DSA-65 | 42.7 | 90.1 | 41.6 | 1952 | 3309 |
+
+| ML-DSA-87 | 67.1 | 117.0 | 64.7 | 2592 | 4627 |
+
+| Ed25519 (classical) | 29.9 | 29.6 | 92.0 | 32 | 64 |
+
+| ECDSA-secp256k1 (classical) | 365.6 | 368.6 | 329.1 | 33 | 71 |
+
+
+
+## GPU track (NVIDIA cuPQC-PK)
+
+
+
+- SDK: cuPQC 0.6.0 (cuPQC-PK)
+
+- Device: NVIDIA GeForce RTX 3060 Ti (compute 8.6, 8086 MiB)
+
+- CUDA driver/runtime (version integers): 13020 / 12080
+
+- nvidia-smi: name, memory.total [MiB], driver_version, compute_cap
+
+NVIDIA GeForce RTX 3060 Ti, 8192 MiB, 595.112.07, 8.6
+
+- Warmup launches: 5; timed launches: 30
+
+- Throughput is kernel-only (buffers already on the device; no host memcpy in the timed region).
+
+
+
+
+
+### ML-KEM-768
+
+
+
+Correctness: 32 / 32 (ok) encaps and decaps shared secrets matched
+
+
+
+| batch | keygen ops/s | encaps ops/s | decaps ops/s |
+
+|---:|---:|---:|---:|
+
+| 1 | 12,810 | 12,091 | 11,641 |
+
+| 32 | 367,715 | 351,247 | 340,194 |
+
+| 128 | 1,276,120 | 1,250,000 | 1,179,250 |
+
+| 512 | 1,785,810 | 1,612,900 | 1,545,070 |
+
+| 2048 | 2,164,210 | 1,882,300 | 1,772,880 |
+
+
+
+### ML-DSA-65
+
+
+
+Correctness: 32 / 32 (ok) all signatures verified
+
+
+
+| batch | keygen ops/s | sign ops/s | verify ops/s |
+
+|---:|---:|---:|---:|
+
+| 1 | 8,005 | 5,678 | 7,570 |
+
+| 32 | 242,014 | 15,017 | 229,779 |
+
+| 128 | 672,043 | 44,548 | 589,145 |
+
+| 512 | 855,432 | 92,156 | 761,814 |
+
+| 2048 | 1,090,220 | 112,575 | 862,081 |
+
+
+
+### CPU (liboqs, single thread) vs GPU (cuPQC-PK, best batch)
+
+
+
+CPU ops/s is 1,000,000 / median microseconds from the liboqs track on this same machine.
+
+
+
+| Algorithm | op | CPU ops/s | GPU ops/s | GPU batch | GPU / CPU |
+
+|---|---|---:|---:|---:|---:|
+
+| ML-KEM-768 | keygen | 71,994 | 2,164,210 | 2048 | 30.1x |
+
+| ML-KEM-768 | encaps | 63,091 | 1,882,300 | 2048 | 29.8x |
+
+| ML-KEM-768 | decaps | 58,038 | 1,772,880 | 2048 | 30.5x |
+
+| ML-DSA-65 | keygen | 23,408 | 1,090,220 | 2048 | 46.6x |
+
+| ML-DSA-65 | sign | 11,098 | 112,575 | 2048 | 10.1x |
+
+| ML-DSA-65 | verify | 24,015 | 862,081 | 2048 | 35.9x |
+
+
+
+## How to verify
+
+
+
+Recompute the hash: `python3 pqbench.py --verify results.json` (canonicalises the `payload` object and compares to the stored SHA-256).
+
+Note: timings differ between machines, so the hash proves *this* file is unchanged, not that another run will match.
+
