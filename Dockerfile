@@ -17,12 +17,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       build-essential cmake ninja-build git ca-certificates curl \
     && rm -rf /var/lib/apt/lists/*
 
-# liboqs (CPU)
-RUN git clone --depth 1 --branch ${LIBOQS_TAG} https://github.com/open-quantum-safe/liboqs.git /src \
- && cmake -GNinja -S /src -B /src/build -DBUILD_SHARED_LIBS=ON -DOQS_BUILD_ONLY_LIB=ON \
-      -DOQS_USE_OPENSSL=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/opt/oqs \
- && cmake --build /src/build -j"$(nproc)" && cmake --install /src/build
-
+# GPU binary first so a CUDA/link error fails fast (liboqs below takes minutes).
 RUN curl -fsSL -o /tmp/cupqc.tgz "${CUPQC_URL}" \
  && echo "${CUPQC_SHA256}  /tmp/cupqc.tgz" | sha256sum -c - \
  && mkdir -p /opt && tar -C /opt -xzf /tmp/cupqc.tgz \
@@ -32,6 +27,12 @@ WORKDIR /src/gpu
 COPY gpu/pqbench_gpu.cu gpu/Makefile ./
 ENV CUPQC_SDK_DIR=/opt/cupqc-sdk-0.6.0-x86_64
 RUN make -j"$(nproc)"
+
+# liboqs (CPU)
+RUN git clone --depth 1 --branch ${LIBOQS_TAG} https://github.com/open-quantum-safe/liboqs.git /liboqs \
+ && cmake -GNinja -S /liboqs -B /liboqs/build -DBUILD_SHARED_LIBS=ON -DOQS_BUILD_ONLY_LIB=ON \
+      -DOQS_USE_OPENSSL=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/opt/oqs \
+ && cmake --build /liboqs/build -j"$(nproc)" && cmake --install /liboqs/build
 
 FROM nvidia/cuda:12.8.1-runtime-ubuntu22.04
 
