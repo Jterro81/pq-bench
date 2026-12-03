@@ -6,7 +6,9 @@ NVCC ?= nvcc
 CUPQC_SDK_DIR ?= /opt/cupqc-sdk-0.6.0-x86_64
 
 # sm_86 is RTX 3060 / 3060 Ti (Nosana nvidia-3060 market). cuPQC 0.6.0 needs CC 8.0+.
-NVCC_FLAGS ?= -std=c++17 -O3 -dlto -gencode arch=compute_86,code=sm_86
+# Same flag style as cuPQC's own examples: -arch=sm_XX -dlto (do not mix -dlto with -gencode).
+NVCC_ARCH ?= sm_86
+NVCC_FLAGS ?= -std=c++17 -O3 -dlto -arch=$(NVCC_ARCH)
 
 INCLUDES = -I$(CUPQC_SDK_DIR)/include -I$(CUPQC_SDK_DIR)/include/cupqc
 LIBS = -L$(CUPQC_SDK_DIR)/lib -lcupqc-pk
@@ -16,7 +18,7 @@ LIBS = -L$(CUPQC_SDK_DIR)/lib -lcupqc-pk
 all: pqbench-gpu
 
 pqbench-gpu: pqbench_gpu.cu
-	$(NVCC) $(NVCC_FLAGS) $(INCLUDES) $(LIBS) -o $@ $<
+	$(NVCC) $(NVCC_FLAGS) -o $@ $< $(INCLUDES) $(LIBS)
 
 clean:
 	rm -f pqbench-gpu
