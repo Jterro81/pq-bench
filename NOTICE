@@ -1,0 +1,35 @@
+PQ-Bench
+Copyright (c) 2026 Josiah Terrones
+
+PQ-Bench's own source files are licensed under the MIT License (see LICENSE).
+
+-------------------------------------------------------------------------
+NVIDIA cuPQC SDK
+-------------------------------------------------------------------------
+
+The GPU track optionally compiles against the NVIDIA cuPQC SDK (cuPQC-PK),
+which is licensed under the NVIDIA Software License Agreement for NVIDIA
+Math Libraries Software Development Kits (v. October 10, 2024), not the MIT
+License.
+
+  License text: https://docs.nvidia.com/cuda/cupqc/additional/license.html
+  Download (no NVIDIA developer login): 
+    https://developer.download.nvidia.com/compute/cupqc/redist/cupqc/cupqc-sdk-0.6.0-x86_64.tar.gz
+  Official download page: https://developer.nvidia.com/cupqc-download
+
+That agreement allows distribution of the SDK's binary files, sample files,
+and headers only as incorporated into an application that has material
+additional functionality, and only for use on systems with NVIDIA GPUs.
+PQ-Bench's CPU liboqs track, reporting, and SHA-256 fingerprint are that
+additional functionality. The public Docker image contains a compiled
+PQ-Bench GPU binary with the SDK statically linked; it does not ship the
+raw SDK tarball or an unpackaged SDK tree. The SDK is downloaded at image
+build time and is not stored in this git repository.
+
+Do not treat the NVIDIA SDK, or the portions of a binary that come from it,
+as MIT-licensed. PQ-Bench is not sponsored or endorsed by NVIDIA.
+
+The GPU kernel layout in gpu/pqbench_gpu.cu follows the public cuPQC
+examples. This software contains source code provided by NVIDIA Corporation.
+Those examples in the NVIDIA/cuPQC GitHub repository are Apache-2.0;
+the SDK they call is licensed separately as above.

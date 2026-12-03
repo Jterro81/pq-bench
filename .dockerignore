@@ -1,0 +1,11 @@
+.oqs
+.venv
+__pycache__
+*.pyc
+*.tar.gz
+cupqc-sdk*/
+gpu/pqbench-gpu
+HACKERNOON-DRAFT-*.md
+results/nosana-run-*
+.git
+.secrets

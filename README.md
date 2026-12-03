@@ -1,8 +1,8 @@
 # PQ-Bench: post-quantum benchmarks as a one-click Nosana job
 
-**Pitch:** A one-click Nosana job template that benchmarks NIST post-quantum algorithms (ML-KEM and ML-DSA) against today's classical crypto, and ends with a SHA-256 fingerprint of the results that can be anchored publicly later.
+**Pitch:** A one-click Nosana job template that benchmarks NIST post-quantum algorithms (ML-KEM and ML-DSA) against today's classical crypto, and ends with a SHA-256 fingerprint of the results that can be anchored publicly later. Version 0.2.0 adds a GPU track that times batched ML-KEM-768 and ML-DSA-65 with NVIDIA cuPQC-PK on the same host.
 
-Status: **local build, not deployed.** No image has been built or pushed, no Nosana job has been posted, no accounts were created.
+Image: `docker.io/josiahterrones/pq-bench:0.2.0` (linux/amd64). Source: https://github.com/Jterro81/pq-bench
 
 ## Why
 
@@ -10,32 +10,45 @@ Banks, browsers and blockchains are moving to post-quantum algorithms (NIST FIPS
 
 ## What it measures
 
+CPU track (liboqs, single thread):
+
 - ML-KEM-512/768/1024: keygen, encaps, decaps
 - ML-DSA-44/65/87: keygen, sign, verify
 - Classical baselines: X25519, Ed25519, ECDSA secp256k1
 - Key, ciphertext and signature sizes
 - Correctness checks before timing (shared secrets match, signatures verify)
 
-Output: `results.json`, `results.sha256`, `report.md`, `report.html`. The hash covers the canonical JSON of the `payload` object. Check it with `python3 pqbench.py --verify results/results.json`.
+GPU track (NVIDIA cuPQC-PK 0.6.0, when `/app/pqbench-gpu` is present and a compatible GPU is visible):
+
+- Batched ML-KEM-768 keygen, encaps, decaps
+- Batched ML-DSA-65 keygen, sign, verify
+- Throughput (ops/sec) at batch sizes 1, 32, 128, 512, and 2048 (larger sizes are skipped on out-of-memory)
+- nvidia-smi / CUDA device info
+- Correctness checks (shared secrets match; signatures verify)
+
+Output: `results.json`, `results.sha256`, `report.md`, `report.html`, and `gpu.json` when the GPU track ran. The hash covers the canonical JSON of the `payload` object, including GPU results when they are present. Check it with `python3 pqbench.py --verify results/results.json`.
 
 ## Honest scope
 
-- liboqs runs on the **CPU**. A Nosana GPU host is used as the machine and the public, verifiable job record; the numbers are CPU numbers and the report says so.
-- The GPU angle is stubbed in `gpu_cupqc_stub.py` (NVIDIA cuPQC-PK). See the file for why: CUDA toolchain, a license that is not open source, and an SDK download we have not done.
+- The liboqs numbers are **CPU** numbers. A Nosana GPU host is used as the machine and the public, verifiable job record for both tracks.
+- The GPU numbers are from NVIDIA cuPQC-PK, not from liboqs. They are kernel-only throughput with buffers already on the device (no host memcpy in the timed region).
+- The GPU binary is compiled for SM 8.6 (RTX 3060 / 3060 Ti). cuPQC 0.6.0 requires compute capability 8.0 or newer and CUDA 12.8+.
+- PQ-Bench is not sponsored or endorsed by NVIDIA.
 - A hash proves a results file is unchanged. It does not prove another machine would get the same timings.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `pqbench.py` | benchmark, report, hash, `--verify` |
-| `Dockerfile` | liboqs 0.16.0 built from source + liboqs-python 0.16.0.2 (untested: Docker is not installed on the box) |
-| `nosana-job.json` | Nosana job definition (`container/run`), image name is a placeholder |
-| `gpu_cupqc_stub.py` | documented stub for the GPU track |
-| `run-local.sh` | run without Docker |
-| `results/` | the local box run (CPU) |
+| `pqbench.py` | CPU benchmark, optional GPU merge, report, hash, `--verify` |
+| `gpu/pqbench_gpu.cu` | GPU benchmark source (cuPQC-PK) |
+| `gpu/Makefile` | Builds `pqbench-gpu` against a local cuPQC SDK tree |
+| `Dockerfile` | Multi-stage CUDA 12.8 image: liboqs + statically linked `pqbench-gpu` |
+| `nosana-job.json` | Nosana job definition (`container/run`) for image `0.2.0` |
+| `NOTICE` | NVIDIA cuPQC license terms and redistribution notes |
+| `results/` | Saved local or Nosana runs |
 
-## Run locally
+## Run locally (CPU)
 
 ```sh
 python3 -m venv .venv && . .venv/bin/activate
@@ -47,18 +60,28 @@ cmake --build /tmp/liboqs/build -j && cmake --install /tmp/liboqs/build
 ./run-local.sh            # 2000 iterations per op, writes results/
 ```
 
-## Run on Nosana (later, needs approval)
+The GPU track is built in Docker (it needs `nvcc` and the cuPQC SDK). To build the GPU binary on a CUDA 12.8+ machine:
 
-1. Build and push the image under an account Josiah approves, then put the image name in `nosana-job.json`.
-2. Post the job with the Nosana dashboard or CLI. Set a short timeout and stop the job when done (the default deployment strategy can run until credits are gone).
-3. Save the public job URL from Nosana Explore and the `results.sha256` printed in the job log.
+```sh
+# SDK is not in git. Public tarball, no NVIDIA developer login:
+curl -fsSL -o /tmp/cupqc.tgz \
+  https://developer.download.nvidia.com/compute/cupqc/redist/cupqc/cupqc-sdk-0.6.0-x86_64.tar.gz
+echo "8026ac00d81130180d2ff0afb3eb9bce852b76cc6a02141f9e45b799a17ae571  /tmp/cupqc.tgz" | sha256sum -c
+tar -C /opt -xzf /tmp/cupqc.tgz
+make -C gpu CUPQC_SDK_DIR=/opt/cupqc-sdk-0.6.0-x86_64
+PQB_GPU_BIN=gpu/pqbench-gpu python3 pqbench.py
+```
+
+## Run on Nosana
+
+Use `docker.io/josiahterrones/pq-bench:0.2.0` with `nosana-job.json` (timeout must be at least 3600 seconds on the Jobs API). Save the public job URL from Nosana Explore and the `results.sha256` printed in the job log.
 
 Job format follows the [Nosana job definition schema](https://learn.nosana.com/deployments/jobs/job-definition/schema.html).
 
 ## License
 
-Code: MIT (proposed). liboqs is MIT; liboqs-python is MIT; `cryptography` is Apache-2.0/BSD.
+PQ-Bench source is MIT, see [LICENSE](LICENSE). Copyright (c) 2026 Josiah Terrones.
 
-## License
+liboqs and liboqs-python are MIT. `cryptography` is Apache-2.0/BSD.
 
-MIT, see [LICENSE](LICENSE). Source: https://github.com/Jterro81/pq-bench
+The NVIDIA cuPQC SDK is licensed under the NVIDIA Software License Agreement for NVIDIA Math Libraries SDKs, not MIT. It is downloaded at Docker build time and statically linked into `pqbench-gpu`; the raw SDK is not stored in this repository or shipped unpackaged in the image. See [NOTICE](NOTICE).

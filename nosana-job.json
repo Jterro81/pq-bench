@@ -9,10 +9,10 @@
       "type": "container/run",
       "id": "pq-bench",
       "args": {
-        "image": "docker.io/josiahterrones/pq-bench:0.1.0",
+        "image": "docker.io/josiahterrones/pq-bench:0.2.0",
         "gpu": true,
         "cmd": [
-          "sh -c 'nvidia-smi -L || true; PQB_ITERATIONS=2000 python pqbench.py && echo ---- && cat results/results.sha256 && echo ---- && cat results/report.md'"
+          "sh -c 'nvidia-smi -L || true; nvidia-smi --query-gpu=name,memory.total,driver_version,compute_cap --format=csv || true; PQB_ITERATIONS=2000 python3 pqbench.py && echo ---- && cat results/results.sha256 && echo ---- && cat results/report.md'"
         ]
       }
     }

@@ -151,8 +151,9 @@ def make_report_md(p, digest):
         f"- liboqs {e['liboqs_version']}, liboqs-python {e['liboqs_python_version']}, Python {e['python']}",
         f"- Iterations per operation: {p['config']['iterations']} (warmup {p['config']['warmup']})",
         f"- **SHA-256 of results payload:** `{digest}`", "",
-        "All numbers are single-thread median microseconds per operation (lower is better). "
-        "These are CPU results from liboqs; GPU-accelerated PQC (NVIDIA cuPQC) is a separate, not-yet-run track.", "",
+        "CPU numbers are single-thread median microseconds per operation from liboqs (lower is better). "
+        "liboqs does not use the GPU. When a GPU track ran, its numbers are batched NVIDIA cuPQC-PK "
+        "throughput (operations per second, higher is better), timed with buffers already on the device.", "",
         "## Key encapsulation (ML-KEM)", "",
         "| Algorithm | keygen µs | encaps µs | decaps µs | pubkey B | ciphertext B |", "|---|---:|---:|---:|---:|---:|",
     ]
@@ -167,10 +168,106 @@ def make_report_md(p, digest):
         c = p["results"]["classical"][n]
         sz = c["sizes_bytes"]
         L.append(f"| {n} (classical) | {fmt_us(c['keygen']['median_us'])} | {fmt_us(c['sign']['median_us'])} | {fmt_us(c['verify']['median_us'])} | {sz['public_key']} | {sz.get('signature', sz.get('signature_der_approx'))} |")
+
+    gpu = p["results"].get("gpu")
+    if not gpu:
+        L += ["", "No GPU track in this run (pqbench-gpu was missing, failed, or skipped).", ""]
+    else:
+        env = gpu.get("environment", {})
+        cfg = gpu.get("config", {})
+        mem_mib = int(env.get("memory_bytes", 0) or 0) // (1024 * 1024)
+        L += ["", "## GPU track (NVIDIA cuPQC-PK)", "",
+              f"- SDK: {gpu.get('sdk', 'cuPQC')} ({gpu.get('library', 'cuPQC-PK')})",
+              f"- Device: {env.get('device_name', '?')} (compute {env.get('compute_capability', '?')}, {mem_mib} MiB)",
+              f"- CUDA driver/runtime (version integers): {env.get('cuda_driver_version', '?')} / {env.get('cuda_runtime_version', '?')}",
+              f"- nvidia-smi: {env.get('nvidia_smi', 'n/a')}",
+              f"- Warmup launches: {cfg.get('warmup_launches', '?')}; timed launches: {cfg.get('timed_launches', '?')}",
+              f"- {gpu.get('timing_note', 'Throughput is kernel-only.')}", ""]
+
+        def fmt_ops(cell):
+            if not cell:
+                return "n/a"
+            if not cell.get("ok", False):
+                return "skip"
+            return f"{cell['ops_per_sec']:,.0f}"
+
+        def batch_keys(rec, ops):
+            batches = []
+            for op in ops:
+                for k in rec.get(op, {}):
+                    if k not in batches:
+                        batches.append(k)
+
+            def bkey(x):
+                try:
+                    return (0, int(x))
+                except Exception:
+                    return (1, str(x))
+
+            return sorted(batches, key=bkey)
+
+        def cell_for(rec, op, b):
+            m = rec.get(op, {})
+            return m.get(str(b), m.get(b))
+
+        for alg, ops in (("ML-KEM-768", ("keygen", "encaps", "decaps")),
+                         ("ML-DSA-65", ("keygen", "sign", "verify"))):
+            rec = gpu.get("results", {}).get(alg, {})
+            if not rec:
+                continue
+            cor = rec.get("correctness", {})
+            status = "ok" if cor.get("ok") else "FAILED"
+            L += ["", f"### {alg}", "",
+                  f"Correctness: {cor.get('matched', '?')} / {cor.get('batch', '?')} ({status}) {cor.get('note', '')}".strip(), ""]
+            batches = batch_keys(rec, ops)
+            header = "| batch | " + " | ".join(f"{op} ops/s" for op in ops) + " |"
+            sep = "|---:|" + "|".join("---:" for _ in ops) + "|"
+            L += [header, sep]
+            for b in batches:
+                cells = [fmt_ops(cell_for(rec, op, b)) for op in ops]
+                L.append("| " + " | ".join([str(b)] + cells) + " |")
+
+        def cpu_ops(median_us):
+            return 1e6 / median_us if median_us else 0
+
+        def best_gpu(alg, op):
+            rec = gpu.get("results", {}).get(alg, {}).get(op, {})
+            best = None
+            for b, cell in rec.items():
+                if isinstance(cell, dict) and cell.get("ok") and cell.get("ops_per_sec"):
+                    if best is None or cell["ops_per_sec"] > best["ops_per_sec"]:
+                        best = dict(cell)
+                        best["batch"] = cell.get("batch", b)
+            return best
+
+        L += ["", "### CPU (liboqs, single thread) vs GPU (cuPQC-PK, best batch)", "",
+              "CPU ops/s is 1,000,000 / median microseconds from the liboqs track on this same machine.",
+              "",
+              "| Algorithm | op | CPU ops/s | GPU ops/s | GPU batch | GPU / CPU |",
+              "|---|---|---:|---:|---:|---:|"]
+        pairs = [
+            ("ML-KEM-768", "keygen", p["results"]["pqc"]["kem"].get("ML-KEM-768", {}).get("keygen")),
+            ("ML-KEM-768", "encaps", p["results"]["pqc"]["kem"].get("ML-KEM-768", {}).get("encaps")),
+            ("ML-KEM-768", "decaps", p["results"]["pqc"]["kem"].get("ML-KEM-768", {}).get("decaps")),
+            ("ML-DSA-65", "keygen", p["results"]["pqc"]["sig"].get("ML-DSA-65", {}).get("keygen")),
+            ("ML-DSA-65", "sign", p["results"]["pqc"]["sig"].get("ML-DSA-65", {}).get("sign")),
+            ("ML-DSA-65", "verify", p["results"]["pqc"]["sig"].get("ML-DSA-65", {}).get("verify")),
+        ]
+        for alg, op, cpu in pairs:
+            g = best_gpu(alg, op)
+            if not cpu or not g:
+                continue
+            cops = cpu_ops(cpu["median_us"])
+            ratio = g["ops_per_sec"] / cops if cops else 0
+            L.append(
+                f"| {alg} | {op} | {cops:,.0f} | {g['ops_per_sec']:,.0f} | {g['batch']} | {ratio:,.1f}x |"
+            )
+
     L += ["", "## How to verify", "",
           "Recompute the hash: `python3 pqbench.py --verify results.json` (canonicalises the `payload` object and compares to the stored SHA-256).",
           "Note: timings differ between machines, so the hash proves *this* file is unchanged, not that another run will match.", ""]
     return "\n".join(L)
+
 
 
 def make_report_html(md):
@@ -216,6 +313,42 @@ def verify(path):
     return 0 if ok else 1
 
 
+def run_gpu_track(out_dir):
+    """Run pqbench-gpu if the binary is present; return parsed JSON or None."""
+    candidates = []
+    env_bin = os.environ.get("PQB_GPU_BIN")
+    if env_bin:
+        candidates.append(env_bin)
+    here = os.path.dirname(os.path.abspath(__file__))
+    candidates += [
+        os.path.join(here, "pqbench-gpu"),
+        os.path.join(here, "gpu", "pqbench-gpu"),
+        "/app/pqbench-gpu",
+    ]
+    binary = next((c for c in candidates if c and os.path.isfile(c) and os.access(c, os.X_OK)), None)
+    if not binary:
+        print("GPU track skipped: pqbench-gpu not found", flush=True)
+        return None
+    gpu_path = os.path.join(out_dir, "gpu.json")
+    print(f"GPU track: {binary} --out {gpu_path}", flush=True)
+    try:
+        r = subprocess.run([binary, "--out", gpu_path], capture_output=False, timeout=int(os.environ.get("PQB_GPU_TIMEOUT", "1200")))
+    except Exception as ex:
+        print(f"GPU track failed to start: {ex}", flush=True)
+        return None
+    if r.returncode != 0:
+        print(f"GPU track exited {r.returncode}", flush=True)
+        # Still try to merge partial JSON if the file was written.
+    if not os.path.isfile(gpu_path):
+        return None
+    try:
+        return json.load(open(gpu_path))
+    except Exception as ex:
+        print(f"GPU track JSON could not be read: {ex}", flush=True)
+        return None
+
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--iterations", type=int, default=int(os.environ.get("PQB_ITERATIONS", 2000)))
@@ -247,6 +380,18 @@ def main():
         },
         "results": {"pqc": pqc, "classical": classical},
     }
+    gpu = run_gpu_track(a.out)
+    if gpu is not None:
+        payload["schema"] = 2
+        payload["results"]["gpu"] = gpu
+        payload["environment"]["note"] = (
+            "liboqs is CPU-only; GPU numbers come from the NVIDIA cuPQC-PK binary (pqbench-gpu)."
+        )
+        payload["environment"]["gpu_track"] = {
+            "sdk": gpu.get("sdk"),
+            "device_name": gpu.get("environment", {}).get("device_name"),
+            "nvidia_smi": gpu.get("environment", {}).get("nvidia_smi"),
+        }
     digest = hashlib.sha256(canonical(payload).encode()).hexdigest()
     json.dump({"sha256": digest, "hash_covers": "canonical JSON (sorted keys, no spaces) of payload", "payload": payload},
               open(f"{a.out}/results.json", "w"), indent=2)

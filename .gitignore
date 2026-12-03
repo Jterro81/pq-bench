@@ -1,3 +1,10 @@
 .venv/
 .oqs/
 __pycache__/
+*.pyc
+*.tar.gz
+cupqc-sdk*/
+gpu/pqbench-gpu
+gpu/*.o
+results/nosana-run-*-log.txt
+results/nosana-run-*-result.json
