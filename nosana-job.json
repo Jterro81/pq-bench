@@ -1,0 +1,20 @@
+{
+  "version": "0.1",
+  "type": "container",
+  "meta": {
+    "trigger": "cli"
+  },
+  "ops": [
+    {
+      "type": "container/run",
+      "id": "pq-bench",
+      "args": {
+        "image": "docker.io/josiahterrones/pq-bench:0.1.0",
+        "gpu": true,
+        "cmd": [
+          "sh -c 'nvidia-smi -L || true; PQB_ITERATIONS=2000 python pqbench.py && echo ---- && cat results/results.sha256 && echo ---- && cat results/report.md'"
+        ]
+      }
+    }
+  ]
+}
